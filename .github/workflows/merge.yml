@@ -33,7 +33,6 @@ jobs:
         id: pr
         uses: bcgov-nr/action-get-pr@28b0adf8e4d40720d41f9c87356ce24b0a4bd6af # v0.3.1
 
-  # https://github.com/bcgov/quickstart-openshift-helpers
   deploys-test:
       name: TEST Deploys (${{ needs.init.outputs.pr }})
       needs: [init]

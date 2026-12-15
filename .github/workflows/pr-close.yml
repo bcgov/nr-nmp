@@ -9,13 +9,20 @@ concurrency:
   group: ${{ github.event.number }}
   cancel-in-progress: true
 
+permissions: {}
+
 jobs:
   cleanup:
     name: Cleanup and Images
-    uses: bcgov/quickstart-openshift-helpers/.github/workflows/.pr-close.yml@0b8121a528aaa05ef8def2f79be9081691dfe98a # v0.9.0
+    uses: bcgov/actions-openshift/.github/workflows/.pr-close.yml@f0412e07a8bbddd9931dc16e3c77ceeebbf358a3 # v1.0.0
+    permissions:
+      packages: write
     secrets:
       oc_namespace: ${{ secrets.OC_NAMESPACE }}
       oc_token: ${{ secrets.OC_TOKEN }}
     with:
       cleanup: label
-      packages: database backend frontend
+      packages: |
+        database
+        backend
+        frontend
