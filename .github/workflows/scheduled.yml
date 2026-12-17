@@ -66,21 +66,21 @@ jobs:
     env:
       DOMAIN: apps.silver.devops.gov.bc.ca
       PREFIX: ${{ github.event.repository.name }}-prod
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      max-parallel: 1
+      matrix:
+        include:
+          - name: backend
+            suffix: -backend
+          - name: frontend
+            suffix: ""
     steps:
+      # SARIF to code scanning instead of a new issue per run;
+      # findings deduplicate and close themselves when fixed.
       - name: ZAP Scan
-        uses: zaproxy/action-full-scan@3c58388149901b9a03b7718852c5ba889646c27c # v0.13.0
+        uses: bcgov/actions/scan-url@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
         with:
-          allow_issue_writing: true
-          artifact_name: "zap_backend"
-          cmd_options: "-a"
-          issue_title: "ZAP: Backend"
-          target: https://${{ env.PREFIX }}-backend.${{ env.DOMAIN }}
-
-      - name: ZAP Scan - Frontend
-        uses: zaproxy/action-full-scan@3c58388149901b9a03b7718852c5ba889646c27c # v0.13.0
-        with:
-          allow_issue_writing: true
-          artifact_name: "zap_frontend"
-          cmd_options: "-a"
-          issue_title: "ZAP: Frontend"
-          target: https://${{ env.PREFIX }}.${{ env.DOMAIN }}
+          url: https://${{ env.PREFIX }}${{ matrix.suffix }}.${{ env.DOMAIN }}
