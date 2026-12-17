@@ -33,5 +33,6 @@ jobs:
       - name: Run pylint
         working-directory: backend
         run: |
-          export PYLINTHOME=$(pwd)/.pylint.d  # Set writable cache location
+          PYLINTHOME=$(pwd)/.pylint.d  # Set writable cache location
+          export PYLINTHOME
           python -m pylint --rcfile=.pylintrc --load-plugins=pylint_django --django-settings-module=config.settings --ignore=migrations apps 
